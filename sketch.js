@@ -1,6 +1,7 @@
 const r = require("raylib");
 const paddle = require("./paddles");
 const game = require("./game");
+const ball = require("./ball");
 
 function running() {
   return !r.WindowShouldClose();
@@ -17,20 +18,22 @@ function setup() {
   r.SetTargetFPS(FPS);
 
   const { leftPaddle, rightPaddle } = paddle.create();
+  const pongBall = ball.create();
 
-  return { leftPaddle, rightPaddle };
+  return { leftPaddle, rightPaddle, pongBall };
 }
 
 function update() {}
 
 function draw(world) {
-  const { leftPaddle, rightPaddle } = world;
+  const { leftPaddle, rightPaddle, pongBall } = world;
 
   r.BeginDrawing();
   r.ClearBackground(r.GRAY);
 
   game.draw();
   paddle.draw(leftPaddle, rightPaddle);
+  ball.draw(pongBall);
 
   r.EndDrawing();
 }
