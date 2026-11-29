@@ -16,17 +16,23 @@ const createRightPaddle = function (leftPaddle) {
   };
 };
 
+const create = function () {
+  const leftPaddle = createLeftPaddle();
+  const rightPaddle = createRightPaddle(leftPaddle);
+
+  return { leftPaddle, rightPaddle };
+};
+
 const drawPaddle = function (paddle) {
   r.DrawRectangleRec(paddle, paddle.color);
 };
 
-const drawPaddles = function (leftPaddle, rightPaddle) {
+const draw = function (leftPaddle, rightPaddle) {
   drawPaddle(rightPaddle);
   drawPaddle(leftPaddle);
 };
 
 module.exports = {
-  createLeftPaddle,
-  createRightPaddle,
-  drawPaddles,
+  create,
+  draw,
 };

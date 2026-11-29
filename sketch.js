@@ -15,8 +15,7 @@ function setup() {
   r.InitWindow(WIDTH, HEIGHT, TITLE);
   r.SetTargetFPS(FPS);
 
-  const leftPaddle = paddle.createLeftPaddle();
-  const rightPaddle = paddle.createRightPaddle(leftPaddle);
+  const { leftPaddle, rightPaddle } = paddle.create();
 
   return { leftPaddle, rightPaddle };
 }
@@ -29,7 +28,7 @@ function draw(world) {
   r.BeginDrawing();
   r.ClearBackground(r.GRAY);
 
-  paddle.drawPaddles(leftPaddle, rightPaddle);
+  paddle.draw(leftPaddle, rightPaddle);
 
   r.EndDrawing();
 }
