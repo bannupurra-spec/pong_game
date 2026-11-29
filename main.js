@@ -2,7 +2,7 @@ const sketch = require("./sketch");
 
 function loop(world) {
   while (sketch.running()) {
-    sketch.update();
+    sketch.update(world);
     sketch.draw(world);
   }
 }

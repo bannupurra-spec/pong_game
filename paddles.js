@@ -1,26 +1,23 @@
 const r = require("raylib");
 
-const createLeftPaddle = function () {
-  return { x: 15, y: 20, width: 30, height: 100, color: r.WHITE };
-};
+const create = function (side) {
+  const initialX = 15;
+  const y = 20;
+  const width = 30;
+  const height = 100;
+  const x =
+    side === "right" ? r.GetScreenWidth() - (initialX + width) : initialX;
 
-const createRightPaddle = function (leftPaddle) {
-  const { x, y, width, height, color } = leftPaddle;
-  const rightPaddleX = r.GetScreenWidth() - (x + width);
   return {
-    x: rightPaddleX,
+    x,
     y,
     width,
     height,
-    color,
+    color: r.WHITE,
+    velocity: { x: 0, y: 3 },
+    start: y,
+    end: r.GetScreenHeight() - y,
   };
-};
-
-const create = function () {
-  const leftPaddle = createLeftPaddle();
-  const rightPaddle = createRightPaddle(leftPaddle);
-
-  return { leftPaddle, rightPaddle };
 };
 
 const drawPaddle = function (paddle) {
@@ -32,7 +29,17 @@ const draw = function (leftPaddle, rightPaddle) {
   drawPaddle(leftPaddle);
 };
 
+function isInLowerBound(paddle) {
+  return paddle.y + paddle.height < paddle.end;
+}
+
+function isInUpperBound(paddle) {
+  return paddle.y > paddle.start;
+}
+
 module.exports = {
   create,
   draw,
+  isInLowerBound,
+  isInUpperBound,
 };

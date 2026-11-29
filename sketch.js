@@ -17,13 +17,29 @@ function setup() {
   r.InitWindow(WIDTH, HEIGHT, TITLE);
   r.SetTargetFPS(FPS);
 
-  const { leftPaddle, rightPaddle } = paddle.create();
+  const leftPaddle = paddle.create("left");
+  const rightPaddle = paddle.create("right");
   const pongBall = ball.create();
 
   return { leftPaddle, rightPaddle, pongBall };
 }
 
-function update() {}
+function update(world) {
+  const { leftPaddle, rightPaddle } = world;
+
+  if (r.IsKeyDown(r.KEY_W) && paddle.isInUpperBound(leftPaddle)) {
+    leftPaddle.y -= leftPaddle.velocity.y;
+  }
+  if (r.IsKeyDown(r.KEY_S) && paddle.isInLowerBound(leftPaddle)) {
+    leftPaddle.y += leftPaddle.velocity.y;
+  }
+  if (r.IsKeyDown(r.KEY_UP) && paddle.isInUpperBound(rightPaddle)) {
+    rightPaddle.y -= rightPaddle.velocity.y;
+  }
+  if (r.IsKeyDown(r.KEY_DOWN) && paddle.isInLowerBound(rightPaddle)) {
+    rightPaddle.y += rightPaddle.velocity.y;
+  }
+}
 
 function draw(world) {
   const { leftPaddle, rightPaddle, pongBall } = world;

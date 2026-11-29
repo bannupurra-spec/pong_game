@@ -14,6 +14,8 @@ const draw = function (circle) {
   r.DrawCircle(x, y, radius, color);
 };
 
+const update = function () {};
+
 module.exports = {
   create,
   draw,
