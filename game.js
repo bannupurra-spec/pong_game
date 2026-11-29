@@ -1,5 +1,12 @@
 const r = require("raylib");
 
+const create = function () {
+  return {
+    isGameOver: false,
+    score: { left: 0, right: 0 },
+  };
+};
+
 const getCenterValues = function () {
   const width = 10;
   const y = 0;
@@ -15,10 +22,30 @@ const drawCenter = function () {
   r.DrawRectangleRec(line, line.color);
 };
 
-const draw = function () {
+const drawGameOver = function (game) {
+  const fontSize = 30;
+  if (game.isGameOver) {
+    r.DrawText(
+      `GAME OVER`,
+      r.GetScreenWidth() * 0.5 - fontSize * 2,
+      r.GetScreenHeight() * 0.5,
+      fontSize,
+      r.RED,
+    );
+  }
+};
+
+const draw = function (game) {
   drawCenter();
+  drawGameOver(game);
+};
+
+const update = function (game) {
+  game.isGameOver = true;
 };
 
 module.exports = {
+  create,
   draw,
+  update,
 };

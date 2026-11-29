@@ -14,7 +14,7 @@ const create = function (side) {
     width,
     height,
     color: r.WHITE,
-    velocity: { x: 0, y: 3 },
+    velocity: { x: 0, y: 5 },
     start: y,
     end: r.GetScreenHeight() - y,
   };

@@ -17,15 +17,21 @@ function setup() {
   r.InitWindow(WIDTH, HEIGHT, TITLE);
   r.SetTargetFPS(FPS);
 
+  const gam = game.create();
   const leftPaddle = paddle.create("left");
   const rightPaddle = paddle.create("right");
   const pongBall = ball.create();
 
-  return { leftPaddle, rightPaddle, pongBall };
+  return { leftPaddle, rightPaddle, pongBall, gam };
 }
 
 function update(world) {
-  const { leftPaddle, rightPaddle } = world;
+  const { leftPaddle, rightPaddle, pongBall, gam } = world;
+
+  if (ball.isBallOutOfWindow(pongBall)) {
+    game.update(gam);
+    return;
+  }
 
   if (r.IsKeyDown(r.KEY_W) && paddle.isInUpperBound(leftPaddle)) {
     leftPaddle.y -= leftPaddle.velocity.y;
@@ -39,15 +45,17 @@ function update(world) {
   if (r.IsKeyDown(r.KEY_DOWN) && paddle.isInLowerBound(rightPaddle)) {
     rightPaddle.y += rightPaddle.velocity.y;
   }
+
+  ball.update(pongBall, leftPaddle, rightPaddle);
 }
 
 function draw(world) {
-  const { leftPaddle, rightPaddle, pongBall } = world;
+  const { leftPaddle, rightPaddle, pongBall, gam } = world;
 
   r.BeginDrawing();
   r.ClearBackground(r.GRAY);
 
-  game.draw();
+  game.draw(gam);
   paddle.draw(leftPaddle, rightPaddle);
   ball.draw(pongBall);
 
