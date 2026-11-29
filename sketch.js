@@ -1,5 +1,6 @@
 const r = require("raylib");
 const paddle = require("./paddles");
+const game = require("./game");
 
 function running() {
   return !r.WindowShouldClose();
@@ -28,6 +29,7 @@ function draw(world) {
   r.BeginDrawing();
   r.ClearBackground(r.GRAY);
 
+  game.draw();
   paddle.draw(leftPaddle, rightPaddle);
 
   r.EndDrawing();
