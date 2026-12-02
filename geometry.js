@@ -8,6 +8,16 @@ const checkCollision = function (ball, paddle) {
   );
 };
 
+const checkWallCollision = function (ball) {
+  return ball.y + ball.radius >= r.GetScreenHeight() || ball.y - ball.radius <= 0;
+};
+
+const isOutOfBounds = function (ball) {
+  return ball.x + ball.radius < 0 || ball.x - ball.radius > r.GetScreenWidth();
+};
+
 module.exports = {
   checkCollision,
+  checkWallCollision,
+  isOutOfBounds,
 };

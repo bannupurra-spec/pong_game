@@ -3,7 +3,6 @@ const r = require("raylib");
 const create = function () {
   return {
     isGameOver: false,
-    score: { left: 0, right: 0 },
   };
 };
 

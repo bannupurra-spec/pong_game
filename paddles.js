@@ -1,12 +1,11 @@
 const r = require("raylib");
 
 const create = function (side) {
-  const initialX = 15;
-  const y = 20;
+  const initialX = 10;
+  const y = 100;
   const width = 30;
   const height = 100;
-  const x =
-    side === "right" ? r.GetScreenWidth() - (initialX + width) : initialX;
+  const x = side === "right" ? r.GetScreenWidth() - (initialX + width) : initialX;
 
   return {
     x,
@@ -15,8 +14,8 @@ const create = function (side) {
     height,
     color: r.WHITE,
     velocity: { x: 0, y: 5 },
-    start: y,
-    end: r.GetScreenHeight() - y,
+    start: 0,
+    end: r.GetScreenHeight(),
   };
 };
 

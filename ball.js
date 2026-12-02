@@ -11,7 +11,6 @@ const create = function () {
     color: r.WHITE,
     velocity: { x: 4, y: 2 },
     start: { x, y },
-    end: { x, y },
   };
 };
 
@@ -20,30 +19,36 @@ const draw = function (ball) {
   r.DrawCircle(x, y, radius, color);
 };
 
-const update = function (ball, leftPaddle, rightPaddle) {
-  const checkOutOfBounds =
-    ball.y + ball.radius >= r.GetScreenHeight() || ball.y - ball.radius <= 0;
-
-  if (checkOutOfBounds) {
-    ball.velocity.y = -ball.velocity.y;
-  }
-
+const checkCollisionHappend = function (ball, leftPaddle, rightPaddle) {
   if (g.checkCollision(ball, leftPaddle)) {
-    ball.velocity.x = -ball.velocity.x;
+    ball.velocity.x = Math.abs(ball.velocity.x);
   }
 
   if (g.checkCollision(ball, rightPaddle)) {
-    ball.velocity.x = -ball.velocity.x;
+    ball.velocity.x = -Math.abs(ball.velocity.x);
   }
 
+  if (g.checkWallCollision(ball)) {
+    ball.velocity.y = -ball.velocity.y;
+  }
+};
+
+const moveBall = function (ball) {
   ball.x += ball.velocity.x;
   ball.y += ball.velocity.y;
 };
 
+const update = function (ball, leftPaddle, rightPaddle) {
+  checkCollisionHappend(ball, leftPaddle, rightPaddle);
+  moveBall(ball);
+  if (g.isOutOfBounds(ball)) {
+    ball.x = ball.start.x;
+    ball.y = ball.start.y;
+  }
+};
+
 const isBallOutOfWindow = function (ball) {
-  return (
-    ball.x + ball.radius <= 0 || ball.x - ball.radius >= r.GetScreenWidth()
-  );
+  return ball.x + ball.radius <= 0 || ball.x - ball.radius >= r.GetScreenWidth();
 };
 
 module.exports = {
