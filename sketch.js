@@ -29,7 +29,12 @@ function update(world) {
   const { leftPaddle, rightPaddle, pongBall, gam } = world;
 
   if (ball.isBallOutOfWindow(pongBall)) {
-    game.update(gam);
+    game.update(gam, pongBall);
+    return;
+  }
+
+  if (gam.leftScore >= 5 || gam.rightScore >= 5) {
+    gam.isGameOver = true;
     return;
   }
 

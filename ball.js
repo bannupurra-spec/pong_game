@@ -45,13 +45,14 @@ const moveBall = function (ball) {
   ball.y += ball.velocity.y;
 };
 
+const reset = function (ball) {
+  ball.x = ball.start.x;
+  ball.y = ball.start.y;
+};
+
 const update = function (ball, leftPaddle, rightPaddle) {
   checkCollisionHappend(ball, leftPaddle, rightPaddle);
   moveBall(ball);
-  if (g.isOutOfBounds(ball)) {
-    ball.x = ball.start.x;
-    ball.y = ball.start.y;
-  }
 };
 
 const isBallOutOfWindow = function (ball) {
@@ -63,4 +64,5 @@ module.exports = {
   draw,
   update,
   isBallOutOfWindow,
+  reset,
 };
