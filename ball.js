@@ -20,16 +20,23 @@ const draw = function (ball) {
 };
 
 const checkCollisionHappend = function (ball, leftPaddle, rightPaddle) {
-  if (g.checkCollision(ball, leftPaddle)) {
+  if (g.checkCollision(ball, leftPaddle) && ball.velocity.x < 0) {
+    const paddleCenter = leftPaddle.y + leftPaddle.height / 2;
+    const hitPosition = (ball.y - paddleCenter) / (leftPaddle.height / 2);
     ball.velocity.x = Math.abs(ball.velocity.x);
+    ball.velocity.y = hitPosition * leftPaddle.velocity.y;
   }
 
-  if (g.checkCollision(ball, rightPaddle)) {
+  if (g.checkCollision(ball, rightPaddle) && ball.velocity.x > 0) {
+    const paddleCenter = rightPaddle.y + rightPaddle.height / 2;
+    const hitPosition = (ball.y - paddleCenter) / (rightPaddle.height / 2);
     ball.velocity.x = -Math.abs(ball.velocity.x);
+    ball.velocity.y = hitPosition * leftPaddle.velocity.y;
   }
 
   if (g.checkWallCollision(ball)) {
     ball.velocity.y = -ball.velocity.y;
+    return;
   }
 };
 

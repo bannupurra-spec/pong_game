@@ -4,7 +4,7 @@ const create = function (side) {
   const initialX = 10;
   const y = 100;
   const width = 30;
-  const height = 100;
+  const height = 60;
   const x = side === "right" ? r.GetScreenWidth() - (initialX + width) : initialX;
 
   return {
