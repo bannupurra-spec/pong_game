@@ -3,11 +3,9 @@ const paddle = require("./paddles");
 const game = require("./game");
 const ball = require("./ball");
 
-function running() {
-  return !r.WindowShouldClose();
-}
+const running = () => !r.WindowShouldClose();
 
-function setup() {
+const setup = () => {
   HEIGHT = 450;
   WIDTH = 800;
   TITLE = "Pong Game";
@@ -23,9 +21,9 @@ function setup() {
   const pongBall = ball.create();
 
   return { leftPaddle, rightPaddle, pongBall, gam };
-}
+};
 
-function update(world) {
+const update = (world) => {
   const { leftPaddle, rightPaddle, pongBall, gam } = world;
 
   if (ball.isBallOutOfWindow(pongBall)) {
@@ -52,9 +50,9 @@ function update(world) {
   }
 
   ball.update(pongBall, leftPaddle, rightPaddle);
-}
+};
 
-function draw(world) {
+const draw = (world) => {
   const { leftPaddle, rightPaddle, pongBall, gam } = world;
 
   r.BeginDrawing();
@@ -65,11 +63,9 @@ function draw(world) {
   ball.draw(pongBall);
 
   r.EndDrawing();
-}
+};
 
-function teardown() {
-  r.CloseWindow();
-}
+const teardown = () => r.CloseWindow();
 
 module.exports = {
   running,

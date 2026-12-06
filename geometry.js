@@ -1,5 +1,5 @@
 const r = require("raylib");
-const checkCollision = function (ball, paddle) {
+const checkCollision = (ball, paddle) => {
   return (
     ball.x + ball.radius >= paddle.x &&
     ball.x - ball.radius <= paddle.x + paddle.width &&
@@ -8,11 +8,11 @@ const checkCollision = function (ball, paddle) {
   );
 };
 
-const checkWallCollision = function (ball) {
+const checkWallCollision = (ball) => {
   return ball.y + ball.radius >= r.GetScreenHeight() || ball.y - ball.radius <= 0;
 };
 
-const isOutOfBounds = function (ball) {
+const isOutOfBounds = (ball) => {
   return ball.x + ball.radius < 0 || ball.x - ball.radius > r.GetScreenWidth();
 };
 

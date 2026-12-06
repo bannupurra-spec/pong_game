@@ -1,7 +1,7 @@
 const r = require("raylib");
 const b = require("./ball");
 
-const create = function () {
+const create = () => {
   return {
     isGameOver: false,
     leftScore: 0,
@@ -9,7 +9,7 @@ const create = function () {
   };
 };
 
-const getCenterValues = function () {
+const getCenterValues = () => {
   const width = 10;
   const y = 0;
   const height = r.GetScreenHeight();
@@ -19,17 +19,17 @@ const getCenterValues = function () {
   return { x, y, height, width, color };
 };
 
-const drawCenter = function () {
+const drawCenter = () => {
   const line = getCenterValues();
   r.DrawRectangleRec(line, line.color);
 };
 
-const drawScore = function (game) {
+const drawScore = (game) => {
   r.DrawText(`${game.leftScore}`, 350, 20, 50, r.WHITE);
   r.DrawText(`${game.rightScore}`, 426, 20, 50, r.WHITE);
 };
 
-const drawGameOver = function () {
+const drawGameOver = () => {
   const fontSize = 50;
 
   r.DrawText(
@@ -41,7 +41,7 @@ const drawGameOver = function () {
   );
 };
 
-const draw = function (game) {
+const draw = (game) => {
   drawCenter();
   drawScore(game);
   if (game.isGameOver) {
@@ -49,7 +49,7 @@ const draw = function (game) {
   }
 };
 
-const update = function (game, ball) {
+const update = (game, ball) => {
   if (ball.x - ball.radius >= r.GetScreenWidth()) {
     game.leftScore++;
     b.reset(ball);

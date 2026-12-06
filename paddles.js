@@ -1,6 +1,6 @@
 const r = require("raylib");
 
-const create = function (side) {
+const create = (side) => {
   const initialX = 10;
   const y = 100;
   const width = 30;
@@ -19,22 +19,14 @@ const create = function (side) {
   };
 };
 
-const drawPaddle = function (paddle) {
-  r.DrawRectangleRec(paddle, paddle.color);
-};
+const isInLowerBound = (paddle) => paddle.y + paddle.height < paddle.end;
+const isInUpperBound = (paddle) => paddle.y > paddle.start;
+const drawPaddle = (paddle) => r.DrawRectangleRec(paddle, paddle.color);
 
-const draw = function (leftPaddle, rightPaddle) {
+const draw = (leftPaddle, rightPaddle) => {
   drawPaddle(rightPaddle);
   drawPaddle(leftPaddle);
 };
-
-function isInLowerBound(paddle) {
-  return paddle.y + paddle.height < paddle.end;
-}
-
-function isInUpperBound(paddle) {
-  return paddle.y > paddle.start;
-}
 
 module.exports = {
   create,
