@@ -24,14 +24,14 @@ const checkCollisionHappend = function (ball, leftPaddle, rightPaddle) {
     const paddleCenter = leftPaddle.y + leftPaddle.height / 2;
     const hitPosition = (ball.y - paddleCenter) / (leftPaddle.height / 2);
     ball.velocity.x = Math.abs(ball.velocity.x);
-    ball.velocity.y = hitPosition * leftPaddle.velocity.y;
+    ball.velocity.y = hitPosition * Math.abs(ball.velocity.x);
   }
 
   if (g.checkCollision(ball, rightPaddle) && ball.velocity.x > 0) {
     const paddleCenter = rightPaddle.y + rightPaddle.height / 2;
     const hitPosition = (ball.y - paddleCenter) / (rightPaddle.height / 2);
     ball.velocity.x = -Math.abs(ball.velocity.x);
-    ball.velocity.y = hitPosition * leftPaddle.velocity.y;
+    ball.velocity.y = hitPosition * Math.abs(ball.velocity.x);
   }
 
   if (g.checkWallCollision(ball)) {

@@ -11,7 +11,7 @@ function setup() {
   HEIGHT = 450;
   WIDTH = 800;
   TITLE = "Pong Game";
-  FPS = 40;
+  FPS = 50;
 
   r.SetTraceLogLevel(r.LOG_NONE);
   r.InitWindow(WIDTH, HEIGHT, TITLE);
