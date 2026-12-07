@@ -53,12 +53,14 @@ const update = (game, ball) => {
   if (ball.x - ball.radius >= r.GetScreenWidth()) {
     game.leftScore++;
     b.reset(ball);
+    r.WaitTime(0.5);
     return;
   }
 
   if (ball.x + ball.radius <= 0) {
     game.rightScore++;
     b.reset(ball);
+    r.WaitTime(0.5);
     return;
   }
 };
