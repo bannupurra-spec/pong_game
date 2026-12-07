@@ -9,9 +9,10 @@ const create = () => {
     y,
     radius: 8,
     color: r.WHITE,
-    velocity: { x: 4, y: 2 },
+    velocity: { x: 5, y: 3 },
     start: { x, y },
     acceleration: 1.05,
+    maxSpeed: 10,
   };
 };
 
@@ -27,8 +28,8 @@ const checkCollisionHappend = (ball, leftPaddle, rightPaddle) => {
     const angle = hitPosition * (Math.PI / 4);
     const speed = Math.sqrt(ball.velocity.x ** 2 + ball.velocity.y ** 2) * ball.acceleration;
 
-    ball.velocity.x = speed * Math.cos(angle);
-    ball.velocity.y = speed * Math.sin(angle);
+    ball.velocity.x = Math.min(speed, ball.maxSpeed) * Math.cos(angle);
+    ball.velocity.y = Math.min(speed, ball.maxSpeed) * Math.sin(angle);
   }
 
   if (g.checkCollision(ball, rightPaddle) && ball.velocity.x > 0) {
@@ -37,8 +38,8 @@ const checkCollisionHappend = (ball, leftPaddle, rightPaddle) => {
     const angle = hitPosition * (Math.PI / 4);
     const speed = Math.sqrt(ball.velocity.x ** 2 + ball.velocity.y ** 2) * ball.acceleration;
 
-    ball.velocity.x = -speed * Math.cos(angle);
-    ball.velocity.y = speed * Math.sin(angle);
+    ball.velocity.x = -Math.min(speed, ball.maxSpeed) * Math.cos(angle);
+    ball.velocity.y = Math.min(speed, ball.maxSpeed) * Math.sin(angle);
   }
 
   if (g.checkWallCollision(ball)) {
@@ -55,6 +56,8 @@ const moveBall = (ball) => {
 const reset = (ball) => {
   ball.x = ball.start.x;
   ball.y = ball.start.y;
+  ball.velocity.x = -ball.velocity.x;
+  ball.velocity.y = -ball.velocity.y;
 };
 
 const update = (ball, leftPaddle, rightPaddle) => {
