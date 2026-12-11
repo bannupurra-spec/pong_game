@@ -1,7 +1,17 @@
 const r = require("raylib");
-const paddle = require("./paddles");
-const game = require("./game");
-const ball = require("./ball");
+const {
+  create: createPaddle,
+  draw: drawPaddle,
+  isInLowerBound,
+  isInUpperBound,
+} = require("./paddles");
+const { create: createGame, draw: drawGame, update: updateGame } = require("./game");
+const {
+  create: createBall,
+  draw: drawBall,
+  update: updateBall,
+  isBallOutOfWindow,
+} = require("./ball");
 
 const running = () => !r.WindowShouldClose();
 
@@ -15,52 +25,52 @@ const setup = () => {
   r.InitWindow(WIDTH, HEIGHT, TITLE);
   r.SetTargetFPS(FPS);
 
-  const gam = game.create();
-  const leftPaddle = paddle.create("left");
-  const rightPaddle = paddle.create("right");
-  const pongBall = ball.create();
+  const game = createGame();
+  const leftPaddle = createPaddle("left");
+  const rightPaddle = createPaddle("right");
+  const ball = createBall();
 
-  return { leftPaddle, rightPaddle, pongBall, gam };
+  return { leftPaddle, rightPaddle, ball, game };
 };
 
 const update = (world) => {
-  const { leftPaddle, rightPaddle, pongBall, gam } = world;
+  const { leftPaddle, rightPaddle, ball, game } = world;
 
-  if (ball.isBallOutOfWindow(pongBall)) {
-    game.update(gam, pongBall);
+  if (isBallOutOfWindow(ball)) {
+    updateGame(game, ball);
     return;
   }
 
-  if (gam.leftScore >= 5 || gam.rightScore >= 5) {
-    gam.isGameOver = true;
+  if (game.leftScore >= 5 || game.rightScore >= 5) {
+    game.isGameOver = true;
     return;
   }
 
-  if (r.IsKeyDown(r.KEY_W) && paddle.isInUpperBound(leftPaddle)) {
+  if (r.IsKeyDown(r.KEY_W) && isInUpperBound(leftPaddle)) {
     leftPaddle.y -= leftPaddle.velocity.y;
   }
-  if (r.IsKeyDown(r.KEY_S) && paddle.isInLowerBound(leftPaddle)) {
+  if (r.IsKeyDown(r.KEY_S) && isInLowerBound(leftPaddle)) {
     leftPaddle.y += leftPaddle.velocity.y;
   }
-  if (r.IsKeyDown(r.KEY_UP) && paddle.isInUpperBound(rightPaddle)) {
+  if (r.IsKeyDown(r.KEY_UP) && isInUpperBound(rightPaddle)) {
     rightPaddle.y -= rightPaddle.velocity.y;
   }
-  if (r.IsKeyDown(r.KEY_DOWN) && paddle.isInLowerBound(rightPaddle)) {
+  if (r.IsKeyDown(r.KEY_DOWN) && isInLowerBound(rightPaddle)) {
     rightPaddle.y += rightPaddle.velocity.y;
   }
 
-  ball.update(pongBall, leftPaddle, rightPaddle);
+  updateBall(ball, leftPaddle, rightPaddle);
 };
 
 const draw = (world) => {
-  const { leftPaddle, rightPaddle, pongBall, gam } = world;
+  const { leftPaddle, rightPaddle, ball, game } = world;
 
   r.BeginDrawing();
   r.ClearBackground(r.GRAY);
 
-  game.draw(gam);
-  paddle.draw(leftPaddle, rightPaddle);
-  ball.draw(pongBall);
+  drawGame(game);
+  drawPaddle(leftPaddle, rightPaddle);
+  drawBall(ball);
 
   r.EndDrawing();
 };

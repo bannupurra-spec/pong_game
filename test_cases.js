@@ -1,4 +1,4 @@
-const g = require("./geometry");
+const g = require("./check_collisions");
 const test = function (circle, rectangle, message, expectedOutput) {
   const result = g.checkCollision(circle, rectangle);
   const actualOutput = result === expectedOutput;
@@ -6,9 +6,7 @@ const test = function (circle, rectangle, message, expectedOutput) {
   if (actualOutput) {
     console.log(`✅ : ${message}`);
   } else {
-    console.log(
-      `❌ : ${message} result : ${result} actual output :[${expectedOutput}]`,
-    );
+    console.log(`❌ : ${message} result : ${result} actual output :[${expectedOutput}]`);
   }
 };
 

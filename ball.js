@@ -1,5 +1,5 @@
 const r = require("raylib");
-const g = require("./geometry");
+const { checkCollision, checkWallCollision } = require("./check_collisions");
 
 const create = () => {
   const x = r.GetScreenWidth() / 2;
@@ -22,7 +22,7 @@ const draw = (ball) => {
 };
 
 const checkCollisionHappend = (ball, leftPaddle, rightPaddle) => {
-  if (g.checkCollision(ball, leftPaddle) && ball.velocity.x < 0) {
+  if (checkCollision(ball, leftPaddle) && ball.velocity.x < 0) {
     const paddleCenter = leftPaddle.y + leftPaddle.height / 2;
     const hitPosition = (ball.y - paddleCenter) / (leftPaddle.height / 2);
     const angle = hitPosition * (Math.PI / 4);
@@ -32,7 +32,7 @@ const checkCollisionHappend = (ball, leftPaddle, rightPaddle) => {
     ball.velocity.y = Math.min(speed, ball.maxSpeed) * Math.sin(angle);
   }
 
-  if (g.checkCollision(ball, rightPaddle) && ball.velocity.x > 0) {
+  if (checkCollision(ball, rightPaddle) && ball.velocity.x > 0) {
     const paddleCenter = rightPaddle.y + rightPaddle.height / 2;
     const hitPosition = (ball.y - paddleCenter) / (rightPaddle.height / 2);
     const angle = hitPosition * (Math.PI / 4);
@@ -42,7 +42,7 @@ const checkCollisionHappend = (ball, leftPaddle, rightPaddle) => {
     ball.velocity.y = Math.min(speed, ball.maxSpeed) * Math.sin(angle);
   }
 
-  if (g.checkWallCollision(ball)) {
+  if (checkWallCollision(ball)) {
     ball.velocity.y = -ball.velocity.y;
     return;
   }

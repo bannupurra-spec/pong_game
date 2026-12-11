@@ -16,7 +16,6 @@ const create = (side) => {
     velocity: { x: 0, y: 7 },
     start: 0,
     end: r.GetScreenHeight(),
-    maxVelocity: { x: 0, y: 12 },
   };
 };
 
