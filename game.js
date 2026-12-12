@@ -4,8 +4,9 @@ const { reset } = require("./ball");
 const create = () => {
   return {
     isGameOver: false,
-    leftScore: 0,
-    rightScore: 0,
+    playerOneScore: 0,
+    playerTwoScore: 0,
+    maxScore: 5,
   };
 };
 
@@ -25,8 +26,8 @@ const drawCenter = () => {
 };
 
 const drawScore = (game) => {
-  r.DrawText(`${game.leftScore}`, 350, 20, 50, r.WHITE);
-  r.DrawText(`${game.rightScore}`, 426, 20, 50, r.WHITE);
+  r.DrawText(`${game.playerOneScore}`, 350, 20, 50, r.WHITE);
+  r.DrawText(`${game.playerTwoScore}`, 426, 20, 50, r.WHITE);
 };
 
 const drawGameOver = () => {
@@ -44,6 +45,7 @@ const drawGameOver = () => {
 const draw = (game) => {
   drawCenter();
   drawScore(game);
+
   if (game.isGameOver) {
     drawGameOver();
   }
@@ -51,14 +53,14 @@ const draw = (game) => {
 
 const update = (game, ball) => {
   if (ball.x - ball.radius >= r.GetScreenWidth()) {
-    game.leftScore++;
+    game.playerOneScore++;
     reset(ball);
     r.WaitTime(0.5);
     return;
   }
 
   if (ball.x + ball.radius <= 0) {
-    game.rightScore++;
+    game.playerTwoScore++;
     reset(ball);
     r.WaitTime(0.5);
     return;
