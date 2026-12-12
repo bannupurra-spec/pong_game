@@ -19,9 +19,13 @@ const create = (side) => {
   };
 };
 
-const isInLowerBound = (paddle) => paddle.y + paddle.height < paddle.end;
-const isInUpperBound = (paddle) => paddle.y > paddle.start;
+const isInLowerBound = (paddle) => paddle.y + paddle.height <= paddle.end;
+const isInUpperBound = (paddle) => paddle.y >= paddle.start;
 const drawPaddle = (paddle) => r.DrawRectangleRec(paddle, paddle.color);
+
+const movePaddle = (paddle, direction) => {
+  paddle.y += direction * paddle.velocity.y;
+};
 
 const draw = (leftPaddle, rightPaddle) => {
   drawPaddle(rightPaddle);
@@ -33,4 +37,5 @@ module.exports = {
   draw,
   isInLowerBound,
   isInUpperBound,
+  movePaddle,
 };

@@ -4,8 +4,11 @@ const {
   draw: drawPaddle,
   isInLowerBound,
   isInUpperBound,
+  movePaddle,
 } = require("./paddles");
+
 const { create: createGame, draw: drawGame, update: updateGame } = require("./game");
+
 const {
   create: createBall,
   draw: drawBall,
@@ -41,22 +44,25 @@ const update = (world) => {
     return;
   }
 
-  if (game.leftScore >= 5 || game.rightScore >= 5) {
+  if (game.playerOneScore >= game.maxScore || game.playerTwoScore >= game.maxScore) {
     game.isGameOver = true;
     return;
   }
 
   if (r.IsKeyDown(r.KEY_W) && isInUpperBound(leftPaddle)) {
-    leftPaddle.y -= leftPaddle.velocity.y;
+    movePaddle(leftPaddle, -1);
   }
+
   if (r.IsKeyDown(r.KEY_S) && isInLowerBound(leftPaddle)) {
-    leftPaddle.y += leftPaddle.velocity.y;
+    movePaddle(leftPaddle, 1);
   }
+
   if (r.IsKeyDown(r.KEY_UP) && isInUpperBound(rightPaddle)) {
-    rightPaddle.y -= rightPaddle.velocity.y;
+    movePaddle(rightPaddle, -1);
   }
+
   if (r.IsKeyDown(r.KEY_DOWN) && isInLowerBound(rightPaddle)) {
-    rightPaddle.y += rightPaddle.velocity.y;
+    movePaddle(rightPaddle, 1);
   }
 
   updateBall(ball, leftPaddle, rightPaddle);
