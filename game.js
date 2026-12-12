@@ -51,20 +51,31 @@ const draw = (game) => {
   }
 };
 
+const checkAnyPlayerIsWon = (game) => {
+  const isPlayerOneWon = game.playerOneScore >= game.maxScore;
+  const isPlayerTwoWon = game.playerTwoScore >= game.maxScore;
+
+  if (isPlayerOneWon || isPlayerTwoWon) {
+    game.isGameOver = true;
+  }
+};
+
 const update = (game, ball) => {
-  if (ball.x - ball.radius >= r.GetScreenWidth()) {
+  const isPlayerOneGotPoint = ball.x - ball.radius >= r.GetScreenWidth();
+  const isPlayerTwoGotPoint = ball.x + ball.radius <= 0;
+
+  if (isPlayerOneGotPoint) {
     game.playerOneScore++;
-    reset(ball);
-    r.WaitTime(0.5);
-    return;
   }
 
-  if (ball.x + ball.radius <= 0) {
+  if (isPlayerTwoGotPoint) {
     game.playerTwoScore++;
-    reset(ball);
-    r.WaitTime(0.5);
-    return;
   }
+
+  reset(ball);
+  r.WaitTime(0.5);
+
+  checkAnyPlayerIsWon(game);
 };
 
 module.exports = {

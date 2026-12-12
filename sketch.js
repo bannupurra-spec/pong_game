@@ -39,13 +39,10 @@ const setup = () => {
 const update = (world) => {
   const { leftPaddle, rightPaddle, ball, game } = world;
 
+  if (game.isGameOver) return;
+
   if (isBallOutOfWindow(ball)) {
     updateGame(game, ball);
-    return;
-  }
-
-  if (game.playerOneScore >= game.maxScore || game.playerTwoScore >= game.maxScore) {
-    game.isGameOver = true;
     return;
   }
 
